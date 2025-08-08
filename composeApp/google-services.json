@@ -1,0 +1,99 @@
+{
+  "project_info": {
+    "project_number": "270504387280",
+    "firebase_url": "https://nutrisport-466407-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "nutrisport-466407",
+    "storage_bucket": "nutrisport-466407.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:270504387280:android:c6eaba6f56274eca6e74d5",
+        "android_client_info": {
+          "package_name": "com.example.nutrisport"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "270504387280-gtk2jn280siv5tblnsf2gfinikeckrh7.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.nutrisport",
+            "certificate_hash": "7483b50efb9cd7e2da834f617acb101708091d82"
+          }
+        },
+        {
+          "client_id": "270504387280-3ilg582q14cphc1i9pt02277gaap753c.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD6Lk7yC3_qyHD1TI9UajGlB6EK5ucHS0Y"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "270504387280-3ilg582q14cphc1i9pt02277gaap753c.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "270504387280-bg7ri2lher9ipc1o6ce07teh63lmfosr.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.nutrisport.NutriSport"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:270504387280:android:d706b24d03328c8c6e74d5",
+        "android_client_info": {
+          "package_name": "com.example.nutrisport2"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "270504387280-s975rgcsqsf49l30lpev8ildklk59t2a.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.nutrisport2",
+            "certificate_hash": "7483b50efb9cd7e2da834f617acb101708091d82"
+          }
+        },
+        {
+          "client_id": "270504387280-3ilg582q14cphc1i9pt02277gaap753c.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD6Lk7yC3_qyHD1TI9UajGlB6EK5ucHS0Y"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "270504387280-3ilg582q14cphc1i9pt02277gaap753c.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "270504387280-bg7ri2lher9ipc1o6ce07teh63lmfosr.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.nutrisport.NutriSport"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
