@@ -52,18 +52,18 @@
     },
     {
       "client_info": {
-        "mobilesdk_app_id": "1:270504387280:android:d706b24d03328c8c6e74d5",
+        "mobilesdk_app_id": "1:270504387280:android:e4538305059199966e74d5",
         "android_client_info": {
           "package_name": "com.example.nutrisport2"
         }
       },
       "oauth_client": [
         {
-          "client_id": "270504387280-s975rgcsqsf49l30lpev8ildklk59t2a.apps.googleusercontent.com",
+          "client_id": "270504387280-88u09fg49kof0kti2v3obs3ovq5s90qa.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.example.nutrisport2",
-            "certificate_hash": "7483b50efb9cd7e2da834f617acb101708091d82"
+            "certificate_hash": "eb0cce754d9df28c15fa2fea03d4a657d7cf6155"
           }
         },
         {

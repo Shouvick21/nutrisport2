@@ -67,6 +67,7 @@ kotlin {
             implementation(project(":feature:product_details:ui"))
             
             implementation(project(":shared:ui"))
+            implementation(project(":logging"))
 
         }
         commonTest.dependencies {
