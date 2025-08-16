@@ -38,6 +38,10 @@ kotlin {
             implementation(libs.koin.android)
             implementation(libs.splash.screen)
 
+            implementation(project.dependencies.platform("com.google.firebase:firebase-bom:33.1.2"))
+            implementation("com.google.firebase:firebase-auth-ktx")
+            implementation("com.google.firebase:firebase-common-ktx")
+
         }
         commonMain.dependencies {
             implementation(compose.runtime)
@@ -65,7 +69,8 @@ kotlin {
             implementation(project(":feature:adminpanel:ui"))
             implementation(project(":feature:manageproduct:ui"))
             implementation(project(":feature:product_details:ui"))
-            
+            implementation(project(":feature:cart:ui"))
+
             implementation(project(":shared:ui"))
             implementation(project(":logging"))
 

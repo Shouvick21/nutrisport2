@@ -2,6 +2,7 @@ package com.nutriSport2.ui
 
 import ContentWithMessageBar
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -72,6 +73,8 @@ fun HomeScreen(
     navigateToProfile: () -> Unit,
     navigateToDetails: (String) -> Unit,
     navigateToAdminPanel: () -> Unit,
+    navigateToCategorySearch: (String) -> Unit,
+    navigateToCheckOutScreen: (String) -> Unit,
 ) {
     val navController = rememberNavController()
     val currentState = navController.currentBackStackEntryAsState()
@@ -109,8 +112,8 @@ fun HomeScreen(
 
     val viewModel = koinViewModel<HomeViewModel>()
     val customer = viewModel.customer.collectAsState()
+    val totalAmount by viewModel.totalPriceState.collectAsState()
     val messageBarState = rememberMessageBarState()
-    Log.d("tag", " customer - > $customer")
 
     Box(
         modifier = Modifier
@@ -119,7 +122,12 @@ fun HomeScreen(
             .systemBarsPadding()
     ) {
         CustomDrawer(
-            customer =customer.value ?: Customer(id = "3", firstName = "shouvick", lastName = "bachhar", email = "bachharShouvick@gmaail.com"),
+            customer = customer.value ?: Customer(
+                id = "3",
+                firstName = "shouvick",
+                lastName = "bachhar",
+                email = "bachharShouvick@gmaail.com"
+            ),
             onProfileClick = navigateToProfile,
             onContactUsClick = {},
             onSignOutClick = {
@@ -134,7 +142,7 @@ fun HomeScreen(
                         }
 
                     },
-                    onError = {message ->
+                    onError = { message ->
                         message?.let {
                             messageBarState.addError(it)
                         }
@@ -172,6 +180,34 @@ fun HomeScreen(
                                     fontSize = FontSize.LARGE,
                                     color = TextPrimary
                                 )
+                            }
+                        },
+                        actions = {
+                            AnimatedVisibility(
+                                visible = selectedDestination == BottomBarDestination.Cart
+                            ) {
+                                IconButton(
+                                    onClick = {
+                                        viewModel.getAllCartItemTotalPrice(){totalAmount ->
+                                            if (totalAmount!= 0.00) {
+                                                navigateToCheckOutScreen(
+                                                    totalAmount.toString()
+                                                )
+                                            } else {
+                                                messageBarState.addError("Error while Calculating a total amount ")
+                                            }
+                                        }
+
+                                    }
+                                ) {
+                                    Icon(
+                                        painter = painterResource(Resources.Icon.RightArrow),
+                                        contentDescription = "right Arror icon",
+                                        tint = IconPrimary
+                                    )
+                                }
+
+
                             }
                         },
                         navigationIcon = {
@@ -235,7 +271,11 @@ fun HomeScreen(
                                     }
                                 )
                             }
-                            composable<Screens.Categories> {}
+                            composable<Screens.Categories> {
+                                CategoriesScreen(
+                                    navigateToCategorySearch = navigateToCategorySearch
+                                )
+                            }
                             composable<Screens.Cart> {
                                 CartScreen()
                             }

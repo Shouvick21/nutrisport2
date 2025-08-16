@@ -39,4 +39,20 @@ sealed class Screens{
     data class Details(
         val id : String
     ) : Screens()
+
+    @Serializable
+    data class CategorySearch(
+        val category : String,
+    ) : Screens()
+
+    @Serializable
+    data class CheckOut(
+        val totalAmount : String
+    ) : Screens()
+
+    @Serializable
+    data class PaymentCompleted(
+        val isSuccess : Boolean? = null,
+        val isFailer : String? = null,
+    ) : Screens()
 }

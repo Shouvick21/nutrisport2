@@ -55,17 +55,14 @@ kotlin {
             implementation(libs.coil3.compose.core)
             implementation(libs.coil3.network.ktor)
 
-
-
-
-
-
-
             implementation(project(":shared_resorce"))
             implementation(project(":logging"))
             implementation(project(":shared:ui"))
             implementation(project(":core_network"))
             implementation(project(":feature:cart:domain"))
+            implementation(project(":feature:profile:domain"))
+            implementation(project(":feature:Home:domain"))
+            implementation(project(":feature:auth:domain"))
 
 
 

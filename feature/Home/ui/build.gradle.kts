@@ -61,8 +61,10 @@ kotlin {
             implementation(project(":shared:ui"))
             implementation(project(":core_network"))
             implementation(project(":feature:Home:domain"))
+            implementation(project(":feature:adminpanel:domain"))
             implementation(project(":feature:product_overview:ui"))
             implementation(project(":feature:cart:ui"))
+            implementation(project(":feature:cart:domain"))
 
         }
         commonTest.dependencies {
