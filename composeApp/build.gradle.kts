@@ -10,6 +10,8 @@ plugins {
 
     alias(libs.plugins.serialization)
     alias(libs.plugins.google.services)
+
+    alias(libs.plugins.kotzilla)
 }
 
 kotlin {
@@ -39,9 +41,8 @@ kotlin {
             implementation(libs.koin.android)
             implementation(libs.splash.screen)
 
-            implementation(project.dependencies.platform("com.google.firebase:firebase-bom:33.1.2"))
-            implementation("com.google.firebase:firebase-auth-ktx")
-            implementation("com.google.firebase:firebase-common-ktx")
+//            implementation("com.google.firebase:firebase-auth-ktx")
+//            implementation("com.google.firebase:firebase-common-ktx")
 
         }
         commonMain.dependencies {
@@ -62,6 +63,14 @@ kotlin {
             implementation(libs.firebase.app)
 
             implementation(libs.kmp.notifier)
+
+            implementation(project.dependencies.platform("com.google.firebase:firebase-bom:33.1.2"))
+            implementation(libs.firebase.performance)
+
+//            implementation(libs.kotzilla.sdk)
+            // if you use ktor3
+             implementation(libs.kotzilla.sdk.ktor3)
+
 
 
             implementation(project(":core_di"))

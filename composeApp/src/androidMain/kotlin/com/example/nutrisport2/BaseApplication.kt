@@ -6,6 +6,7 @@ import com.mmk.kmpnotifier.notification.NotifierManager
 import com.mmk.kmpnotifier.notification.configuration.NotificationPlatformConfiguration
 import dev.gitlive.firebase.Firebase
 import dev.gitlive.firebase.initialize
+import io.kotzilla.sdk.analytics.koin.analytics
 import org.koin.android.ext.koin.androidContext
 
 class BaseApplication : Application() {
@@ -14,6 +15,10 @@ class BaseApplication : Application() {
         initKoin(
             config = {
                 androidContext(this@BaseApplication)
+                analytics {
+                    setApiKey("ktz-sdk-TXddjNWE9tUbaf6bQ1gGMj7FKbyfD--JGqhTqRR4mQs")
+                    setVersion("1.0")
+                }
             }
         )
         Firebase.initialize(context = this)
