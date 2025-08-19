@@ -62,7 +62,7 @@ kotlin {
             implementation(libs.auth.firebase.kmp)
             implementation(libs.firebase.app)
 
-            implementation(libs.kmp.notifier)
+            api(libs.kmp.notifier)
 
             implementation(project.dependencies.platform("com.google.firebase:firebase-bom:33.1.2"))
             implementation(libs.firebase.performance)
