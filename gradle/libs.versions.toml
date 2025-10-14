@@ -65,6 +65,7 @@ firebase-app = { module = "dev.gitlive:firebase-app", version.ref = "firebase" }
 firebase-firestore = { module = "dev.gitlive:firebase-firestore", version.ref = "firebase" }
 firebase-storage = { module = "dev.gitlive:firebase-storage", version.ref = "firebase" }
 firebase-common = { module = "dev.gitlive:firebase-common", version.ref = "firebase" }
+firebase-config = { module = "dev.gitlive:firebase-config", version.ref = "firebase" }
 
 # firebase opensorce performance library from gitlive
 firebase-performance = {module = "dev.gitlive:firebase-perf", version.ref = "firebase"}

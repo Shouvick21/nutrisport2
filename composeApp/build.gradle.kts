@@ -7,10 +7,8 @@ plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
-
     alias(libs.plugins.serialization)
     alias(libs.plugins.google.services)
-
     alias(libs.plugins.kotzilla)
 }
 
@@ -67,6 +65,8 @@ kotlin {
             implementation(project.dependencies.platform("com.google.firebase:firebase-bom:33.1.2"))
             implementation(libs.firebase.performance)
 
+            implementation(libs.firebase.config)
+
 //            implementation(libs.kotzilla.sdk)
             // if you use ktor3
              implementation(libs.kotzilla.sdk.ktor3)
@@ -109,18 +109,39 @@ android {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
     }
+
+
+    buildFeatures {
+        buildConfig = true
+    }
     buildTypes {
-        getByName("release") {
+        debug {
             isMinifyEnabled = false
+            isDebuggable = true
+            isShrinkResources = false
+
+            buildConfigField("String", "BASE_URL", "\"nutrisport-466407-default-rtdb.asia-southeast1.firebasedatabase.app\"")
+
+        }
+        release {
+            isMinifyEnabled = true
+            isDebuggable = false
+            isShrinkResources = true
+
+            buildConfigField("String", "BASE_URL", "\"nutrisport-466407-default-rtdb.asia-southeast1.firebasedatabase.app\"")
+
         }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
+        isCoreLibraryDesugaringEnabled = true
     }
 }
 
 dependencies {
     debugImplementation(compose.uiTooling)
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.0")
+
 }
 

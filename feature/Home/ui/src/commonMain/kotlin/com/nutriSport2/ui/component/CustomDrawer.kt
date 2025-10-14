@@ -9,9 +9,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.logging.app.Log
 import com.nutrisport.app.shared.FontSize
 import com.nutrisport.app.shared.TextPrimary
 import com.nutrisport.app.shared.TextSecondary
@@ -26,7 +28,9 @@ fun CustomDrawer(
     onContactUsClick: () -> Unit,
     onSignOutClick: () -> Unit,
     onAdminPanelClick: () -> Unit,
+    locationBtnEnable : Boolean
 ) {
+
     Column(
         modifier = Modifier
             .fillMaxHeight()
@@ -51,18 +55,25 @@ fun CustomDrawer(
         )
         Spacer(modifier = Modifier.height(50.dp))
         DrawerItems.entries.take(5).forEach { drawerItems ->
-             DrawerItemCard(
-                 drawerItem = drawerItems,
-                 onClick = {
-                     when(drawerItems){
-                         DrawerItems.Profile -> onProfileClick()
-                         DrawerItems.Contacts -> onContactUsClick()
-                         DrawerItems.SignOut -> onSignOutClick()
-                         else -> {}
-                     }
-                 }
-             )
-            Spacer(modifier = Modifier.height(12.dp))
+            if(drawerItems.title.toString() == "Location" && !locationBtnEnable){
+                Log.d("tag","if block executed -> ${drawerItems.title.toString()}")
+            }
+             else{
+                Log.d("tag","else block executed -> ${drawerItems.title.toString()}")
+
+                DrawerItemCard(
+                    drawerItem = drawerItems,
+                    onClick = {
+                        when(drawerItems){
+                            DrawerItems.Profile -> onProfileClick()
+                            DrawerItems.Contacts -> onContactUsClick()
+                            DrawerItems.SignOut -> onSignOutClick()
+                            else -> {}
+                        }
+                    }
+                )
+                Spacer(modifier = Modifier.height(12.dp))
+            }
         }
         Spacer(modifier = Modifier.weight(1f))
         AnimatedContent(

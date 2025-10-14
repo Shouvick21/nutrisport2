@@ -75,6 +75,7 @@ fun HomeScreen(
     navigateToAdminPanel: () -> Unit,
     navigateToCategorySearch: (String) -> Unit,
     navigateToCheckOutScreen: (String) -> Unit,
+    locationBtnEnable : Boolean
 ) {
     val navController = rememberNavController()
     val currentState = navController.currentBackStackEntryAsState()
@@ -122,6 +123,7 @@ fun HomeScreen(
             .systemBarsPadding()
     ) {
         CustomDrawer(
+            locationBtnEnable = locationBtnEnable,
             customer = customer.value ?: Customer(
                 id = "3",
                 firstName = "shouvick",

@@ -30,6 +30,7 @@ import com.nutrisport2.ui.Screens
 import com.product_details.ui.screens.ProductDetailsScreen
 import dev.gitlive.firebase.Firebase
 import dev.gitlive.firebase.auth.auth
+import dev.gitlive.firebase.remoteconfig.remoteConfig
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import kotlin.text.category
 
@@ -42,6 +43,8 @@ fun App() {
     }
 
     var startScreen by remember { mutableStateOf<Screens>(Screens.Auth) }
+    var locationBtnEnable by remember { mutableStateOf(true) }
+
 
     LaunchedEffect(Unit) {
         GoogleAuthProvider.create(credentials = GoogleAuthCredentials(serverId = Constants.FIREBASE_WEB_CLIENT_ID))
@@ -49,6 +52,8 @@ fun App() {
             startScreen = Screens.HomeGraph
         }
         appReady = true
+        loadRemoteConfig()
+        locationBtnEnable = loadRemoteConfigIsLocationBtnEnable()
 
     }
     AnimatedVisibility(
@@ -56,7 +61,8 @@ fun App() {
         visible = appReady
     ) {
         SetupNavigationGraph(
-            startDestination = startScreen
+            startDestination = startScreen,
+            locationBtnEnable = locationBtnEnable
         )
     }
 }
@@ -64,15 +70,23 @@ fun App() {
 
 @Composable
 fun SetupNavigationGraph(
-    startDestination: Screens
+    startDestination: Screens,
+    locationBtnEnable: Boolean
 ) {
     val navController = rememberNavController()
+    val transition = remember { NavigationTransition() }
+
 
     NavHost(
         navController = navController,
         startDestination = startDestination,
     ) {
-        composable<Screens.Auth> {
+        composable<Screens.Auth>(
+            enterTransition = transition.enter,
+            exitTransition = transition.exit,
+            popEnterTransition = transition.popEnter,
+            popExitTransition = transition.popExit
+        ) {
             AuthScreen(
                 navigateToHome = {
                     navController.navigate(Screens.HomeGraph) {
@@ -81,8 +95,14 @@ fun SetupNavigationGraph(
                 }
             )
         }
-        composable<Screens.HomeGraph> {
+        composable<Screens.HomeGraph>(
+            enterTransition = transition.enter,
+            exitTransition = transition.exit,
+            popEnterTransition = transition.popEnter,
+            popExitTransition = transition.popExit
+        ) {
             HomeScreen(
+                locationBtnEnable = locationBtnEnable,
                 navigateToAuth = {
                     navController.navigate(Screens.Auth) {
                         popUpTo<Screens.Auth> { inclusive = true }
@@ -107,7 +127,12 @@ fun SetupNavigationGraph(
                 }
             )
         }
-        composable<Screens.Details> {
+        composable<Screens.Details>(
+            enterTransition = transition.enter,
+            exitTransition = transition.exit,
+            popEnterTransition = transition.popEnter,
+            popExitTransition = transition.popExit
+        ) {
             val id = it.toRoute<Screens.ManageProduct>().id
             ProductDetailsScreen(
                 navigateBack = {
@@ -116,13 +141,23 @@ fun SetupNavigationGraph(
             )
         }
 
-        composable<Screens.Profile> {
+        composable<Screens.Profile>(
+            enterTransition = transition.enter,
+            exitTransition = transition.exit,
+            popEnterTransition = transition.popEnter,
+            popExitTransition = transition.popExit
+        ) {
             ProfileScreen {
                 navController.navigateUp()
             }
         }
 
-        composable<Screens.AdminPanel> {
+        composable<Screens.AdminPanel>(
+            enterTransition = transition.enter,
+            exitTransition = transition.exit,
+            popEnterTransition = transition.popEnter,
+            popExitTransition = transition.popExit
+        ) {
             AdminPanelScreen(
                 navController = navController,
                 navigateBack = {
@@ -135,7 +170,12 @@ fun SetupNavigationGraph(
             )
         }
 
-        composable<Screens.ManageProduct> {
+        composable<Screens.ManageProduct>(
+            enterTransition = transition.enter,
+            exitTransition = transition.exit,
+            popEnterTransition = transition.popEnter,
+            popExitTransition = transition.popExit
+        ) {
             val id = it.toRoute<Screens.ManageProduct>().id
             ManageProductScreen(
                 id = id,
@@ -143,9 +183,6 @@ fun SetupNavigationGraph(
                     navController.navigateUp()
                 },
                 previousScreenRefresh = {
-//                    navController.previousBackStackEntry
-//                        ?.savedStateHandle
-//                        ?.set("isRefreshNeeded",true)
                     navController.previousBackStackEntry?.savedStateHandle?.getMutableStateFlow(
                         "isRefreshNeeded",
                         false
@@ -157,7 +194,12 @@ fun SetupNavigationGraph(
 
             )
         }
-        composable<Screens.CategorySearch> {
+        composable<Screens.CategorySearch>(
+            enterTransition = transition.enter,
+            exitTransition = transition.exit,
+            popEnterTransition = transition.popEnter,
+            popExitTransition = transition.popExit
+        ) {
             val category = ProductCategory.valueOf(it.toRoute<Screens.CategorySearch>().category)
             CategorySearchScreen(
                 category = category,
@@ -169,7 +211,12 @@ fun SetupNavigationGraph(
                 }
             )
         }
-        composable<Screens.CheckOut> {
+        composable<Screens.CheckOut>(
+            enterTransition = transition.enter,
+            exitTransition = transition.exit,
+            popEnterTransition = transition.popEnter,
+            popExitTransition = transition.popExit
+        ) {
             val totalAmount = it.toRoute<Screens.CheckOut>().totalAmount
             CheckoutScreen(
                 totalAmount = totalAmount.toDoubleOrNull() ?: 0.00,
@@ -181,7 +228,12 @@ fun SetupNavigationGraph(
                 }
             )
         }
-        composable<Screens.PaymentCompleted> {
+        composable<Screens.PaymentCompleted>(
+            enterTransition = transition.enter,
+            exitTransition = transition.exit,
+            popEnterTransition = transition.popEnter,
+            popExitTransition = transition.popExit
+        ) {
             val isSuccess = it.toRoute<Screens.PaymentCompleted>().isSuccess
             val isFailer = it.toRoute<Screens.PaymentCompleted>().isFailer
             PaymentCompletedScreen(
@@ -194,5 +246,20 @@ fun SetupNavigationGraph(
             )
         }
     }
+}
+
+suspend fun loadRemoteConfig() {
+    val config = Firebase.remoteConfig
+    config.fetchAndActivate()
+    val isForceUpdateEnable = config.getValue("isForceUpdateEnable").asBoolean()
+    println("isForceUpdateEnable -> $isForceUpdateEnable")
+}
+
+suspend fun loadRemoteConfigIsLocationBtnEnable(): Boolean {
+    val config = Firebase.remoteConfig
+    config.fetchAndActivate()
+    val isLocationBtnEnable = config.getValue("isForceUpdateEnable").asBoolean()
+    println("isLocationBtnEnable -> $isLocationBtnEnable")
+    return isLocationBtnEnable
 }
 
