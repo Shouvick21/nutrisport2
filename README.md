@@ -74,7 +74,7 @@ To get a local copy up and running, follow these simple steps.
 
 1.  **Clone the repo**
     ```sh
-    git clone [https://github.com/shouvick21/nutrisport2.git](https://github.com/shouvick21/nutrisport2.git)
+    git clone https://github.com/shouvick21/nutrisport2.git
     ```
 2.  **Open the project**
     Open the project in Android Studio.
