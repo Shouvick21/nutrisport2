@@ -38,7 +38,6 @@ class UpdateItemQuantityUseCase(
                                 cartItem
 
                         }
-                        Log.d("tag", "productId -> $productId,updatedCart -> $updatedCart")
                         val updatedCustomer = customer.copy(cart = updatedCart)
 
                         // Call repository to delete/update the cart

@@ -134,7 +134,6 @@ fun ProfileScreen(
                         onCountrySelect = viewModel::updateCountry
                     )
                     Spacer(modifier = Modifier.height(12.dp))
-                    Log.d("tag", "isFormValid -> $isFormValid")
                     PrimaryButton(
                         text = "Update",
                         icon = Resources.Icon.Checkmark,

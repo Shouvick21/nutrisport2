@@ -17,7 +17,6 @@ class AuthRepoImpl(
 ) : AuthRepository , KtorResponseHandler() {
     override suspend fun createCustomer(user: Customer) : Flow<NetworkResult<Customer>>{
         return flow {
-            Log.d("tag", "AuthRepoImpl L12 executed")
             emit(NetworkResult.Loading)
             emit(getApiResult{
                 apiService.createUser(user)

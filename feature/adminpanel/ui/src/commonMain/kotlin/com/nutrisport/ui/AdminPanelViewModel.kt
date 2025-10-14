@@ -34,9 +34,7 @@ class AdminPanelViewModel(
         getTenProduct()
         viewModelScope.launch {
             isRefreshNeeded.collect {shouldRefresh ->
-                Log.d("tag", "isRefreshNeeded flow run L36 shouldRefresh -> $shouldRefresh")
                 if(shouldRefresh){
-                    Log.d("tag", "isRefreshNeeded flow run L38 shouldRefresh -> $shouldRefresh")
                     getTenProduct()
                     isRefreshNeeded.value = false
                 }

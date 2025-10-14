@@ -23,7 +23,6 @@ class AuthViewModel(
         user: FirebaseUser,
         onSuccess: () -> Unit
     ) {
-        Log.d("tag", "viewmodel L15 executed")
         viewModelScope.launch {
             val customer = Customer(
                 id = user.uid,
@@ -36,20 +35,14 @@ class AuthViewModel(
                 when (networkResult) {
                     NetworkResult.Empty -> {}
                     is NetworkResult.Error -> {
-                        Log.e("tag", "error -> ${networkResult.errorResponse.title}")
                     }
 
                     NetworkResult.Loading -> {
-                        Log.e("tag", "error L42 -> loading")
-
-
                         apisate.value = UIState.Loading
 
                     }
 
                     is NetworkResult.Success -> {
-                        Log.e("tag", "error L49 -> success data is ${networkResult.data}")
-
                         apisate.value = UIState.Idle
                         onSuccess()
 
@@ -59,10 +52,5 @@ class AuthViewModel(
             }
         }
     }
-//    fun getAllData(){
-//        viewModelScope.launch {
-//
-//        }
-//    }
 
 }

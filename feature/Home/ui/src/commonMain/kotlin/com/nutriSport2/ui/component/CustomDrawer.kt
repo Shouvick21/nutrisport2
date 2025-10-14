@@ -56,10 +56,8 @@ fun CustomDrawer(
         Spacer(modifier = Modifier.height(50.dp))
         DrawerItems.entries.take(5).forEach { drawerItems ->
             if(drawerItems.title.toString() == "Location" && !locationBtnEnable){
-                Log.d("tag","if block executed -> ${drawerItems.title.toString()}")
             }
              else{
-                Log.d("tag","else block executed -> ${drawerItems.title.toString()}")
 
                 DrawerItemCard(
                     drawerItem = drawerItems,

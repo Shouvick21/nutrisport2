@@ -14,7 +14,6 @@ class ApiService(
     suspend fun createUser(
         user: Customer,
     ) : HttpResponse{
-        Log.d("tag", "apiService L17 executed")
         val response = httpClient.put("customer/${user.id}.json") {
             setBody(user)
         }

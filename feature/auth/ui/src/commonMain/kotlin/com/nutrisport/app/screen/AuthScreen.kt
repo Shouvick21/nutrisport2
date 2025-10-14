@@ -89,7 +89,6 @@ fun AuthScreen(
                     onResult = {result ->
                         result.onSuccess { user ->
 
-                            Log.e("tag", "$user")
                             user?.let {user ->
                                 viewModel.createUser(user){
                                     scope.launch {

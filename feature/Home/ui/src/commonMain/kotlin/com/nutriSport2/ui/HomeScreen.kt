@@ -175,7 +175,6 @@ fun HomeScreen(
                             AnimatedContent(
                                 targetState = selectedDestination
                             ) { destination ->
-                                Log.d("tag", "destination -> $destination")
                                 Text(
                                     text = destination.title,
                                     fontFamily = BebasNueeFont(),

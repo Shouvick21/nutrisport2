@@ -34,7 +34,6 @@ actual class PhotoPicker {
             }
         }
         LaunchedEffect(openPhotoPickerState.value) {
-            Log.d("TAG", "InitializePhotoPicker: Launch effect run ->  ")
             if(openPhotoPickerState.value){
                 photoPicker.launch(
                     PickVisualMediaRequest(
