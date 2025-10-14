@@ -2,7 +2,7 @@
 
 NutriSport2 is a modern, multi-platform e-commerce application for Android and iOS, built with Kotlin Multiplatform and Compose Multiplatform. It provides a seamless user experience for browsing and purchasing nutritional supplements and sports products, all from a single, shared codebase.
 
-![NutriSport2 App Screenshot](./screenshots/main_page.png)
+![NutriSport2 App Screenshot](./composeApp/src/androidMain/res/drawable/homeScreen.png)
 
 ## 🌟 About The Project
 
